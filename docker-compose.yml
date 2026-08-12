@@ -1,0 +1,20 @@
+services:
+  directus:
+    image: directus/directus:12.2.0
+    container_name: directus
+    ports:
+      - "8055:8055"
+    environment:
+      SECRET: "mon-secret-directus"
+      ADMIN_EMAIL: "admin@example.com"
+      ADMIN_PASSWORD: "admin123"
+
+      DB_CLIENT: "pg"
+      DB_HOST: "host.docker.internal"   
+      DB_PORT: "5432"
+      DB_DATABASE: "directus"  
+      DB_USER: "postgres"
+      DB_PASSWORD: ""
+
+      CORS_ENABLED: "true"
+      CORS_ORIGIN: "http://localhost:4200"
